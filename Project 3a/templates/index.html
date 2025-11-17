@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>{% block title %} {% endblock %}</h1>
+    <div class="form">
+    <form method="post">
+        <label for="symbols">Choose Symbol:</label>
+        <select name="symbols" id="symbols">
+            {% for symbol in symbols %}
+                <option value="{{ symbol }}">{{ symbol }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="charts"> Choose Chart Type: </label>
+        <select name="charts" id="charts">
+            <option value="bar">1. Bar</option>
+            <option value="line">2. Line</option>
+        </select>
+        <br>
+        <label for="times"> Choose Time Series: </label>
+        <select name="times" id="times">
+            <option value="TIME_SERIES_INTRADAY">1. Intraaaaday</option>
+            <option value="TIME_SERIES_DAILY">2. Daily</option>
+            <option value="TIME_SERIES_WEEKLY">3. Weekly</option>
+            <option value="TIME_SERIES_MONTHLY">4. Monthly</option>
+        </select>
+        <br>
+        <label for="start"> Start Date: </label>
+        <input type="date" id="start" name="start">
+        <br>
+        <label for="end"> End Date: </label>
+        <input type="date" id="end" name="end">
+        <br>
+        <input type="submit" value="Submit">
+    </form>
+    </div>
+    <embed type="image/svg+xml" src={{svg}} style='max-width:1000px'/>
+{% endblock %}
